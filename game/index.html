@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordloom — weave a chain of words</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="title-block">
+      <h1>WORDLOOM</h1>
+      <p class="tagline">Weave a chain of words — every word must start with the last letter of the one before it.</p>
+    </div>
+    <div class="score-box">
+      <div class="score-label">SCORE</div>
+      <div id="score" class="score-value">0</div>
+      <div class="score-sub">best <span id="best">0</span></div>
+    </div>
+  </header>
+
+  <div id="timer-row">
+    <span id="timer-text">2:00</span>
+    <div id="timer-bar"><div id="timer-fill"></div></div>
+    <span id="chain-badge">chain 0</span>
+  </div>
+
+  <div id="required-row">
+    <span class="required-label">Next word must start with</span>
+    <span id="required-letter" class="required-letter">ANY</span>
+  </div>
+
+  <main>
+    <section id="board-panel">
+      <div id="grid" role="grid" aria-label="Letter grid"></div>
+      <div id="current-row">
+        <div id="current-word" aria-live="polite">&nbsp;</div>
+        <button id="submit-btn" type="button">Weave it! (Enter)</button>
+        <button id="clear-btn" type="button">Clear (Esc)</button>
+      </div>
+      <div id="message" aria-live="polite">Tap next-door letters to spell a word, then weave it in.</div>
+    </section>
+
+    <aside id="thread-panel">
+      <h2>Your thread</h2>
+      <p class="thread-hint">Words you wove, in order. The thread only holds if each word starts with the last letter of the one before it.</p>
+      <ol id="thread"></ol>
+      <div id="stats">
+        <div>Words woven: <span id="stat-words">0</span></div>
+        <div>Longest word: <span id="stat-longest">—</span></div>
+        <div>Best chain: <span id="stat-chain">0</span></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <p>Wordloom is an original word game. Keyboard: arrows move, Space picks a tile, Backspace undoes, Enter weaves, Esc clears. Mouse: click next-door tiles.</p>
+  </footer>
+</div>
+
+<div id="start-overlay" class="overlay">
+  <div class="overlay-card">
+    <h1>WORDLOOM</h1>
+    <p class="overlay-tag">The vowels stayed home. The consonants ran off. Weave the words back together.</p>
+    <h2>How to play</h2>
+    <ol class="howto">
+      <li><strong>Spell a word</strong> of 3 or more letters by tapping tiles that touch — up, down, sideways or diagonal. A tile is used once per word.</li>
+      <li><strong>Follow the thread:</strong> after your first word, every new word must start with the <strong>last letter</strong> of the word before it. The loom shows you the letter you need.</li>
+      <li><strong>Weave it in</strong> with Enter or the button. Good words clear their tiles and fresh letters drop in. Longer words and longer chains pay more; a glowing <strong>golden tile</strong> doubles a word.</li>
+      <li><strong>Two minutes.</strong> Weave as many words as you can before the thread runs out.</li>
+    </ol>
+    <h2>Controls</h2>
+    <p>Mouse: click tiles, Enter or “Weave it!” to submit, Esc to clear. Keyboard: arrow keys move the focus, Space picks a tile, Backspace undoes a tile, Enter weaves, Esc clears.</p>
+    <p class="twist"><strong>The twist:</strong> the chain rule. You are not just finding words — you are steering them. End a word on a friendly letter (E, S, T, R) and the next word comes easily; end on a Q and you are in trouble.</p>
+    <button id="start-btn" type="button">Start weaving</button>
+  </div>
+</div>
+
+<div id="end-overlay" class="overlay hidden">
+  <div class="overlay-card">
+    <h1>Round over!</h1>
+    <p class="overlay-tag">The thread is cut. Here is what you wove.</p>
+    <div id="end-stats"></div>
+    <h2>Your thread</h2>
+    <ol id="end-thread"></ol>
+    <button id="again-btn" type="button">Weave again</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
